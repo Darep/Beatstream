@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/go-chi/chi/v5 v5.5.0
 	github.com/joho/godotenv v1.5.1
-	github.com/wtolson/go-taglib v0.0.0-20210406152913-79209c280058
+	github.com/tommyo123/mtag v1.0.2
 )
 
 require golang.org/x/crypto v0.59.0
