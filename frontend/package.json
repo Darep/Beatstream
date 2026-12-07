@@ -23,8 +23,8 @@
     "zustand": "5.1.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
-    "@playwright/test": "1.65.1",
+    "@biomejs/biome": "2.6.10",
+    "@playwright/test": "1.65.2",
     "@types/natural-compare-lite": "1.4.2",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
@@ -33,6 +33,6 @@
     "classnames": "2.5.1",
     "postcss-nesting": "14.0.3",
     "typescript": "7.0.2",
-    "vite": "8.4.0"
+    "vite": "8.4.1"
   }
 }
