@@ -388,8 +388,8 @@ label {
 
 /* slickgrid */
 #slickgrid {
-  --alpine-header-align-items: center;
-  --alpine-sort-indicator-margin: 1px 0 0 3px;
+  --slick-header-align-items: center;
+  --slick-sort-indicator-margin: 1px 0 0 3px;
 
   background: #fff;
   color: #222;
