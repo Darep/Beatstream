@@ -10,4 +10,4 @@ require (
 
 require golang.org/x/crypto v0.59.0
 
-replace github.com/tommyo123/mtag => github.com/Darep/mtag v1.0.2-0.20261118025458-a711ff5689cc
+replace github.com/tommyo123/mtag => github.com/Darep/mtag v1.0.2-0.20261221072006-1a453b9f34a8

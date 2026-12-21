@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"os"
 	"path/filepath"
 	"testing"
@@ -96,17 +97,21 @@ func TestNewSongFromFileWithTrailingData(t *testing.T) {
 	}
 }
 
-func TestNewSongFromFileWithMultipleArtists(t *testing.T) {
+func TestNewSongFromFileWithMultipleValues(t *testing.T) {
 	for _, tt := range []struct {
 		name string
 		file string
 		set  func(*mtag.File)
 	}{
 		{"Vorbis", "tagged.flac", func(file *mtag.File) {
-			file.SetCustomValues("ARTIST", "Fixture Artist", "", "Second Artist", "")
+			for _, field := range []string{"TITLE", "ARTIST", "ALBUM"} {
+				file.SetCustomValues(field, "First", "", "Second", "")
+			}
 		}},
 		{"ID3v2", "tagged.mp3", func(file *mtag.File) {
-			file.ID3v2().SetText(id3v2.FrameArtist, "Fixture Artist", "", "Second Artist", "", "")
+			for _, frame := range []string{id3v2.FrameTitle, id3v2.FrameArtist, id3v2.FrameAlbum} {
+				file.ID3v2().SetText(frame, "First", "", "Second", "", "")
+			}
 		}},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
@@ -135,8 +140,9 @@ func TestNewSongFromFileWithMultipleArtists(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if song == nil || song.Artist != "Fixture Artist / Second Artist" {
-				t.Fatalf("song = %#v, want both artists", song)
+			const want = "First / Second"
+			if song == nil || song.Title != want || song.Artist != want || song.Album != want {
+				t.Fatalf("song = %#v, want title, artist, and album %q", song, want)
 			}
 		})
 	}
@@ -164,5 +170,26 @@ func TestNewSongFromFileWithSingleNULUTF16Text(t *testing.T) {
 	}
 	if song == nil || song.Title != "Ovi" {
 		t.Fatalf("song = %#v, want title %q", song, "Ovi")
+	}
+}
+
+func TestNewSongFromFileWithQuietAACIntro(t *testing.T) {
+	// 44.1 kHz stereo ADTS frames: tiny ones for silence, then full-size audio.
+	frames := func(size, count int) []byte {
+		frame := make([]byte, size)
+		copy(frame, []byte{0xFF, 0xF1, 0x50, 0x80, byte(size >> 3), byte(size<<5) | 0x1F, 0xFC})
+		return bytes.Repeat(frame, count)
+	}
+	path := filepath.Join(t.TempDir(), "quiet-intro.aac")
+	if err := os.WriteFile(path, append(frames(16, 200), frames(400, 800)...), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	song, err := newSongFromFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if song == nil || song.Length != 23 { // 1000 frames * 1024 samples / 44100 Hz
+		t.Fatalf("song = %#v, want a 23-second song", song)
 	}
 }
