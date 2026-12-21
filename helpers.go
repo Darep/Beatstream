@@ -56,3 +56,10 @@ func newSongFromFile(absolutePath string) (*Song, error) {
 
 	return song, nil
 }
+
+func optionalPositiveInt(value int) *int {
+	if value < 1 {
+		return nil
+	}
+	return &value
+}
