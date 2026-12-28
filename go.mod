@@ -8,6 +8,6 @@ require (
 	github.com/tommyo123/mtag v1.0.2
 )
 
-require golang.org/x/crypto v0.59.0
+require golang.org/x/crypto v0.62.0
 
 replace github.com/tommyo123/mtag => github.com/Darep/mtag v1.0.2-0.20261221072006-1a453b9f34a8
